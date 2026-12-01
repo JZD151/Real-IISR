@@ -36,6 +36,19 @@
 
 - **Image size**: $1024 \times 768$
 
+### Training and Test Splits
+
+The FLIR-IISR dataset contains 1,457 image pairs. We use 1,192 pairs for
+training and 265 pairs for testing. Each pair appears in exactly one split.
+
+| Split | Image pairs | File list |
+| --- | ---: | --- |
+| Training | 1,192 | [train.txt](./splits/train.txt) |
+| Test | 265 | [test.txt](./splits/test.txt) |
+
+Each line in a split file identifies one image pair by its filename in the
+`LR` directory (e.g., `000001.bmp`).
+
 ### Preview
 
 ---
@@ -149,7 +162,7 @@ python train.py --batch_size 4 --ep 20 --fp16 1 --tblr 5e-5 --alng 1e-4 --wpe 0.
 ```
 
 ## 🔨 Testing
-> **Note:** We provide several sample inputs for easy inference.
+> **Note:** We provide sample inputs for inference. For evaluation, we extracted random crops from the test images and grouped them by scene category.
 1. Download the pretrained model from [百度网盘](https://pan.baidu.com/s/1Ke5ug9y4j-TkGhdss5J-NQ?pwd=1050) / [HuggingFace](https://huggingface.co/datasets/yuanzsz/FLIR-IISR/tree/main) , and place it in the ./checkpoints directory.
 
 ```
